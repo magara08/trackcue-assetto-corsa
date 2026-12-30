@@ -71,7 +71,7 @@ Each app has its own Settings window, listed with the settings of other apps.
 
 <img src="docs/images/sectors.png" width="328" height="402" alt="Sector table with last and best times and the ideal lap">
 
-**Repeat a corner.** Press <kbd>Insert</kbd> to store the car as it is and <kbd>Home</kbd> to go back to that moment. The game only allows this in practice without opponents.
+**Repeat a corner.** Press <kbd>Insert</kbd> to store the car as it is and <kbd>End</kbd> to go back to that moment. The game only allows this in practice without opponents.
 
 ### Settings
 
@@ -83,7 +83,7 @@ Each app has its own Settings window, listed with the settings of other apps.
 | Keep the sector table visible while driving | Off | |
 | Background | 0.70 | From 0 (nothing) to 1 (solid) |
 | Save point | Insert | Click to choose another key or button |
-| Return to point | Home | Click to choose another key or button |
+| Return to point | End | Click to choose another key or button |
 
 ## TrackCue Notes
 

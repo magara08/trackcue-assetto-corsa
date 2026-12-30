@@ -169,7 +169,8 @@ local function closeLapNow(session) closeLap(session, true) end
 
 local savedPoint, returnedAt = nil, -99
 local saveButton = ac.ControlButton('trackcuedelta/Save point', { keyboard = { key = ui.KeyIndex.Insert } })
-local returnButton = ac.ControlButton('trackcuedelta/Return to point', { keyboard = { key = ui.KeyIndex.Home } })
+-- not Home: that key also opens the console of the game
+local returnButton = ac.ControlButton('trackcuedelta/Return to point', { keyboard = { key = ui.KeyIndex.End } })
 app.saveButton, app.returnButton = saveButton, returnButton
 
 ---The car is about to appear somewhere else.

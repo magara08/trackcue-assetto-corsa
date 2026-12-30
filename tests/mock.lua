@@ -16,7 +16,7 @@ local function css(c) return string.format('rgba(%.0f,%.0f,%.0f,%.3f)', c.r * 25
 local function label(l) LABELS[#LABELS + 1] = l end
 local function cross(a, b, c) return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x) end
 ui = {
-  KeyIndex = { Insert = 45, Home = 36 },
+  KeyIndex = { Insert = 45, End = 35 },
   Alignment = { Start = 'start', Center = 'middle', End = 'end' },
   ComboFlags = { None = 0 },
   windowWidth = function() return WINDOW_W end,
