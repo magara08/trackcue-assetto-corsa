@@ -3,7 +3,7 @@
 All notable changes to TrackCue Delta and TrackCue Notes, which share one version.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-12-29
 
 First public release. Needs Custom Shaders Patch 0.2.11 or newer.
 
