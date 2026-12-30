@@ -1,0 +1,69 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        TrackCue is for the original Assetto Corsa on PC with Custom Shaders Patch 0.2.11 or newer.
+        Please try the [latest release](https://github.com/magara08/trackcue-assetto-corsa/releases/latest) first.
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options:
+        - TrackCue Delta
+        - TrackCue Notes
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: TrackCue version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: csp
+    attributes:
+      label: Custom Shaders Patch version
+      description: Content Manager shows it in Settings > Custom Shaders Patch.
+      placeholder: 0.2.11
+    validations:
+      required: true
+  - type: input
+    id: track
+    attributes:
+      label: Track, layout and car
+      description: For mods, please say where they can be found.
+      placeholder: Nordschleife, Tourist, Mazda MX-5 Cup
+    validations:
+      required: true
+  - type: dropdown
+    id: session
+    attributes:
+      label: Session
+      options:
+        - Practice
+        - Hotlap or time attack
+        - Race against AI
+        - Online
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens, and what did you expect?
+      description: Include the steps to see it again. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: >-
+        Lines that mention TrackCue in Documents/Assetto Corsa/logs/custom_shaders_patch.log.
+        Remove anything personal, such as the name of your user folder.
+      render: text

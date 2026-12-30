@@ -1,0 +1,31 @@
+name: Feature request
+description: An idea to make the apps better
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The screens stay minimal on purpose. [What will not be accepted](https://github.com/magara08/trackcue-assetto-corsa/blob/main/CONTRIBUTING.md#what-will-not-be-accepted) may save you some time.
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options:
+        - TrackCue Delta
+        - TrackCue Notes
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do that is hard today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you see, where, and when? A quick sketch is welcome.
+    validations:
+      required: true
