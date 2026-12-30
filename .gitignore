@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+dist/
+
+# Laps, routes and track files never belong here
+*.csv
+*.ai
+*.kn5

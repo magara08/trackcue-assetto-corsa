@@ -1,0 +1,3 @@
+# LF everywhere, also on Windows: the release zips are made from the working copy
+* text=auto eol=lf
+*.png binary
