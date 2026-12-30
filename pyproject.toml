@@ -1,0 +1,7 @@
+# Tool settings only: nothing here is installed as a Python package
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests", "tools"]
+# On Windows LuaJIT raises Lua errors as structured exceptions. They are handled, but
+# faulthandler would still print each one as "Windows fatal exception: code 0xe24c4a02".
+addopts = "-p no:faulthandler"
