@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrackCue: live delta and pace notes for Assetto Corsa</title>
+  <meta name="description" content="Two free, open source HUD apps for Assetto Corsa on PC: a time attack delta that also works on open layouts, and pace notes for the next corner.">
+  <link rel="canonical" href="https://magara08.github.io/trackcue-assetto-corsa/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TrackCue">
+  <meta property="og:title" content="TrackCue: live delta and pace notes for Assetto Corsa">
+  <meta property="og:description" content="Two free, open source HUD apps for Assetto Corsa on PC: a time attack delta that also works on open layouts, and pace notes for the next corner.">
+  <meta property="og:url" content="https://magara08.github.io/trackcue-assetto-corsa/">
+  <meta property="og:image" content="https://magara08.github.io/trackcue-assetto-corsa/images/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="The TrackCue delta and pace note panels over a drawn grey road">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/icon-180.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "TrackCue",
+  "url": "https://magara08.github.io/trackcue-assetto-corsa/"
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wide">
+      <a class="brand" href="./"><img src="images/favicon.svg" width="28" height="28" alt="">TrackCue</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="trackcue-delta/">Delta</a></li>
+          <li><a href="trackcue-notes/">Notes</a></li>
+          <li><a href="install/">Install</a></li>
+          <li><a href="faq/">FAQ</a></li>
+          <li><a href="https://github.com/magara08/trackcue-assetto-corsa">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="intro wide two">
+      <div>
+        <h1>Live delta and pace notes for Assetto Corsa</h1>
+        <p class="lead">TrackCue is two small apps for lapping alone against the clock. One tells you how far ahead or behind your best lap you are. The other tells you what the next corner is.</p>
+      </div>
+      <div>
+        <p class="for">For the original Assetto Corsa on PC, with Content Manager and Custom Shaders Patch 0.2.11 (build 3465) or newer. Not for Competizione, EVO or Rally.</p>
+        <p class="act"><a class="button" href="https://github.com/magara08/trackcue-assetto-corsa/releases/latest">Download</a> <a href="install/">How to install</a></p>
+      </div>
+    </div>
+
+    <figure>
+      <div class="hero">
+        <picture>
+          <source media="(max-width: 700px)" srcset="images/hero-phone.png" width="780" height="760">
+          <img src="images/hero.png" width="1600" height="640" alt="Three dark panels over a drawn grey road. Delta: lap 0:16.7, 0.30 seconds ahead in green, predicted 2:30.9. Below it an amber braking bar. To the right, a pace note: right 4 in 60 metres, then left 3.">
+        </picture>
+      </div>
+      <figcaption class="wide">The panels are drawn by the code of the apps, with invented times. The road is an illustration, not the game.</figcaption>
+    </figure>
+
+    <section class="part">
+      <div class="wide">
+        <h2>TrackCue Delta</h2>
+        <div class="text">
+          <p>Your current lap, the live difference to your best lap and the time you are heading for. Below that, your best lap and the ideal lap made of your best sectors.</p>
+          <p>It also works on layouts where the clock starts in one place and stops in another, such as the Nordschleife Tourist runs. It learns both points while you drive your first lap.</p>
+          <p>Two more windows are optional: a bar that fills up as you get near your usual braking point, and a sector table that shows up when you stop.</p>
+          <p><a href="trackcue-delta/">What TrackCue Delta shows and how it works</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="road bleed">
+      <div class="wide">
+        <div class="words">
+          <h2>TrackCue Notes</h2>
+          <p>The next corner as a rally style note: which way it goes, how tight it is from 1 (slowest) to 6 (fastest) and how far away it is.</p>
+          <p>The notes come from the line that the track already carries for its AI cars. There is nothing to record or download for each track.</p>
+          <p><a href="trackcue-notes/">How the numbers are worked out</a></p>
+        </div>
+        <img src="images/severity.png" width="1512" height="552" alt="Six pace notes, from a red hairpin marked 1 to a green slight bend marked 6. Each has an arrow bent like the corner and the distance, 80 metres." loading="lazy">
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wide">
+        <h2>Made to stay out of the way</h2>
+        <div class="text">
+          <p>There is no coaching, no messages telling you what you did wrong and no score. The pace note disappears on straights and the braking bar disappears when you brake. You can use either app without the other, and hide any window you do not want.</p>
+          <p>Neither app connects to the internet. Your laps are plain CSV files in your own Documents folder.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wide">
+        <h2>Before you download</h2>
+        <div class="text">
+          <ul>
+            <li>You need Custom Shaders Patch 0.2.11 or newer. That is the only version tested so far.</li>
+            <li>The track needs an AI line. Most tracks have one. Without it there is no delta and there are no notes.</li>
+            <li>VR and triple screens have not been tested.</li>
+            <li>Some leagues may count a braking bar or corner notes as driving aids. Ask before you race with them.</li>
+          </ul>
+          <p>More in the <a href="faq/">questions and answers</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wide">
+      <ul>
+        <li><a href="https://github.com/magara08/trackcue-assetto-corsa/releases/latest">Download</a></li>
+        <li><a href="https://github.com/magara08/trackcue-assetto-corsa">Source code</a></li>
+        <li><a href="https://github.com/magara08/trackcue-assetto-corsa/issues">Report a problem</a></li>
+        <li><a href="https://github.com/magara08/trackcue-assetto-corsa/blob/main/LICENSE">MIT licence</a></li>
+      </ul>
+      <p>TrackCue works with the original Assetto Corsa on PC, with Content Manager and Custom Shaders Patch 0.2.11 (build 3465) or newer.</p>
+      <p>Unofficial community project. Not affiliated with or endorsed by Kunos Simulazioni, 505 Games or the Custom Shaders Patch team. All trademarks belong to their owners. No game assets included.</p>
+      <p>This site sets no cookies and loads nothing from other sites.</p>
+    </div>
+  </footer>
+</body>
+</html>

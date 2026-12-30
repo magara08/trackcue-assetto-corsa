@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrackCue Notes: pace notes app for Assetto Corsa</title>
+  <meta name="description" content="A pace notes app for Assetto Corsa: direction, severity from 1 to 6 and distance of the next corner, on any track with an AI line. Nothing to record.">
+  <link rel="canonical" href="https://magara08.github.io/trackcue-assetto-corsa/trackcue-notes/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TrackCue">
+  <meta property="og:title" content="TrackCue Notes: pace notes app for Assetto Corsa">
+  <meta property="og:description" content="A pace notes app for Assetto Corsa: direction, severity from 1 to 6 and distance of the next corner, on any track with an AI line. Nothing to record.">
+  <meta property="og:url" content="https://magara08.github.io/trackcue-assetto-corsa/trackcue-notes/">
+  <meta property="og:image" content="https://magara08.github.io/trackcue-assetto-corsa/images/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="The TrackCue delta and pace note panels over a drawn grey road">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../images/icon-180.png">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TrackCue Notes",
+  "description": "A pace notes app for Assetto Corsa: direction, severity from 1 to 6 and distance of the next corner, on any track with an AI line. Nothing to record.",
+  "url": "https://magara08.github.io/trackcue-assetto-corsa/trackcue-notes/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Windows",
+  "softwareRequirements": "Assetto Corsa (PC), Custom Shaders Patch 0.2.11 or newer",
+  "downloadUrl": "https://github.com/magara08/trackcue-assetto-corsa/releases/latest",
+  "license": "https://github.com/magara08/trackcue-assetto-corsa/blob/main/LICENSE",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "magara08"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wide">
+      <a class="brand" href="../"><img src="../images/favicon.svg" width="28" height="28" alt="">TrackCue</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../trackcue-delta/">Delta</a></li>
+          <li><a href="../trackcue-notes/" aria-current="page">Notes</a></li>
+          <li><a href="../install/">Install</a></li>
+          <li><a href="../faq/">FAQ</a></li>
+          <li><a href="https://github.com/magara08/trackcue-assetto-corsa">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="intro wide two">
+      <div>
+        <h1>TrackCue Notes, a pace notes app for Assetto Corsa</h1>
+        <p class="lead">One small panel with the next corner: which way, how tight and how far. Useful on a road you do not know yet, or on one too long to remember.</p>
+      </div>
+      <div>
+        <p class="for">For the original Assetto Corsa on PC, with Content Manager and Custom Shaders Patch 0.2.11 (build 3465) or newer. Not for Competizione, EVO or Rally.</p>
+        <p class="act"><a class="button" href="https://github.com/magara08/trackcue-assetto-corsa/releases/latest">Download</a> <a href="../install/">How to install</a></p>
+      </div>
+    </div>
+
+    <section class="road bleed">
+      <div class="wide">
+        <div class="words">
+          <h2>How to read a note</h2>
+          <p>This one says: right 4 in 60 metres, then straight into a left&nbsp;3.</p>
+          <p>The arrow bends about as much as the corner does. Its colour and the big number say how tight it is. The metres count down to where the corner starts.</p>
+          <p>The small arrow appears when another corner follows within 40 metres. On a straight the panel is gone.</p>
+        </div>
+        <img src="../images/notes.png" width="716" height="356" alt="A pace note: a yellow arrow bending right with the number 4 and 60 m, and a small amber arrow to the left with the number 3.">
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wide">
+        <h2>From 1 to 6</h2>
+        <div class="text">
+          <p>The number depends on the tightest radius of the corner. 1 is the slowest and 6 the fastest, as in many rally notes. Bends wider than 300 metres, or that turn less than 15 degrees, get no note.</p>
+          <table class="sev">
+            <thead><tr><th scope="col">Note</th><th scope="col">Tightest radius</th></tr></thead>
+            <tbody>
+              <tr><td><b class="s1">1</b></td><td>Under 25 m, such as a hairpin</td></tr>
+              <tr><td><b class="s2">2</b></td><td>25 to 40 m</td></tr>
+              <tr><td><b class="s3">3</b></td><td>40 to 65 m</td></tr>
+              <tr><td><b class="s4">4</b></td><td>65 to 100 m</td></tr>
+              <tr><td><b class="s5">5</b></td><td>100 to 160 m</td></tr>
+              <tr><td><b class="s6">6</b></td><td>160 m and wider</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="road flip bleed">
+      <div class="wide">
+        <div class="words">
+          <h2>The same scale in the panel</h2>
+          <p>Red is slow and green is fast. The number and the colour always say the same, so either one is enough.</p>
+        </div>
+        <img src="../images/severity.png" width="1512" height="552" alt="Six pace notes, from a red hairpin marked 1 to a green slight bend marked 6, each with its arrow and a distance of 80 metres." loading="lazy">
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wide">
+        <h2>Where the notes come from</h2>
+        <div class="text">
+          <p>Every track with AI cars carries a driving line for them. TrackCue Notes measures the curves of that line when the track loads, and that is all it uses. There is nothing to record, and it covers any circuit or road that has such a line.</p>
+          <p>This has limits you should know about:</p>
+          <ul>
+            <li>The notes describe the AI line, not the edges of the road. If that line is drawn badly, the notes will be off.</li>
+            <li>They know nothing about crests, bumps, camber, grip or your car. A 5 over a crest is still shown as a plain 5.</li>
+            <li>If a layout has no AI line there are no notes. The settings window tells you so.</li>
+            <li>The panel hides if you are more than 40 metres from the line or facing the wrong way.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wide">
+        <h2>Settings</h2>
+        <div class="text">
+          <table>
+            <thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Show … seconds ahead</th><td>6</td><td>How early a note appears, from 3 to 10 seconds at your current speed. Never less than 60 metres or more than 500.</td></tr>
+              <tr><th scope="row">Include fast bends (6)</th><td>On</td><td>When off, only corners from 1 to 5 are shown.</td></tr>
+              <tr><th scope="row">Show the next corner too when they are linked</th><td>On</td><td>The small second arrow.</td></tr>
+              <tr><th scope="row">Background</th><td>0.70</td><td>How dark the panel is, from 0 (nothing) to 1 (solid).</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wide">
+        <h2>TrackCue Notes or Rally Copilot?</h2>
+        <div class="text">
+          <p>Custom Shaders Patch has its own pace notes app, Rally Copilot, which you can get inside the game from its App Shelf. It has an editor for the notes, a way to share them with other drivers and support for co-driver voices.</p>
+          <p>If you want a co-driver, or want to write your own notes, use Rally Copilot. TrackCue Notes is silent, cannot be edited and does one thing: it keeps the next corner in a small panel.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wide">
+      <ul>
+        <li><a href="https://github.com/magara08/trackcue-assetto-corsa/releases/latest">Download</a></li>
+        <li><a href="https://github.com/magara08/trackcue-assetto-corsa">Source code</a></li>
+        <li><a href="https://github.com/magara08/trackcue-assetto-corsa/issues">Report a problem</a></li>
+        <li><a href="https://github.com/magara08/trackcue-assetto-corsa/blob/main/LICENSE">MIT licence</a></li>
+      </ul>
+      <p>TrackCue works with the original Assetto Corsa on PC, with Content Manager and Custom Shaders Patch 0.2.11 (build 3465) or newer.</p>
+      <p>Unofficial community project. Not affiliated with or endorsed by Kunos Simulazioni, 505 Games or the Custom Shaders Patch team. All trademarks belong to their owners. No game assets included.</p>
+      <p>This site sets no cookies and loads nothing from other sites.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to install Lua apps in Assetto Corsa | TrackCue</title>
+  <meta name="description" content="Install Lua apps in Assetto Corsa with Content Manager or by hand, open their windows in the game, update them and remove them. Uses TrackCue as an example.">
+  <link rel="canonical" href="https://magara08.github.io/trackcue-assetto-corsa/install/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TrackCue">
+  <meta property="og:title" content="How to install Lua apps in Assetto Corsa">
+  <meta property="og:description" content="Install Lua apps in Assetto Corsa with Content Manager or by hand, open their windows in the game, update them and remove them. Uses TrackCue as an example.">
+  <meta property="og:url" content="https://magara08.github.io/trackcue-assetto-corsa/install/">
+  <meta property="og:image" content="https://magara08.github.io/trackcue-assetto-corsa/images/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="The TrackCue delta and pace note panels over a drawn grey road">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../images/icon-180.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wide">
+      <a class="brand" href="../"><img src="../images/favicon.svg" width="28" height="28" alt="">TrackCue</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../trackcue-delta/">Delta</a></li>
+          <li><a href="../trackcue-notes/">Notes</a></li>
+          <li><a href="../install/" aria-current="page">Install</a></li>
+          <li><a href="../faq/">FAQ</a></li>
+          <li><a href="https://github.com/magara08/trackcue-assetto-corsa">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="intro wide">
+      <h1>How to install Assetto Corsa Lua apps</h1>
+      <p class="lead">Lua apps are the newer kind of Assetto Corsa app. They run inside Custom Shaders Patch and live in the <code>apps/lua</code> folder of the game. These steps install TrackCue, and most other Lua apps work the same way.</p>
+      <p class="for">For the original Assetto Corsa on PC, with Content Manager and Custom Shaders Patch 0.2.11 (build 3465) or newer. Not for Competizione, EVO or Rally.</p>
+    </div>
+
+    <section class="part">
+      <div class="wide">
+        <h2>Check your version first</h2>
+        <div class="text">
+          <p>In Content Manager open <strong>Settings</strong>, then <strong>Custom Shaders Patch</strong>. The installed version is shown there. TrackCue needs 0.2.11 (build 3465) or newer. If yours is older, install a newer one on that same page.</p>
+          <p>If you have neither yet, both are free: get <a href="https://acstuff.club/app/">Content Manager</a> first, then install <a href="https://acstuff.club/patch/">Custom Shaders Patch</a> from inside it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="content-manager">
+      <div class="wide">
+        <h2>With Content Manager</h2>
+        <div class="text">
+          <ol class="steps">
+            <li><strong>Download the zip.</strong> Get <code>TrackCue-<em>version</em>.zip</code> for both apps, or the zip of just one, from the <a href="https://github.com/magara08/trackcue-assetto-corsa/releases/latest">latest release</a>. Do not unpack it.</li>
+            <li><strong>Drag the zip onto the Content Manager window.</strong> Then open the list of pending installations at the top and click Install. Dropping the zip is not enough.</li>
+            <li><strong>Start a session.</strong> If the game was already running, restart it.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="by-hand">
+      <div class="wide">
+        <h2>By hand</h2>
+        <div class="text">
+          <ol class="steps">
+            <li><strong>Download and unpack the zip</strong> from the <a href="https://github.com/magara08/trackcue-assetto-corsa/releases/latest">latest release</a>. Inside there is a folder called <code>apps</code>.</li>
+            <li><strong>Find your game folder.</strong> In Steam, right-click Assetto Corsa and choose Manage, then Browse local files.</li>
+            <li><strong>Copy the <code>apps</code> folder into the game folder.</strong> Say yes if Windows asks to merge folders.</li>
+          </ol>
+          <p>You should end up with these two files. If there is one folder too many in the path, the game will not see the app.</p>
+          <ul>
+            <li><code>assettocorsa/apps/lua/TrackCueDelta/manifest.ini</code></li>
+            <li><code>assettocorsa/apps/lua/TrackCueNotes/manifest.ini</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="windows">
+      <div class="wide">
+        <h2>Open the windows in the game</h2>
+        <div class="text">
+          <p>Get in the car and move the mouse to the right edge of the screen. The bar with all your apps slides in. Click the ones you want:</p>
+          <table>
+            <tbody>
+              <tr><th scope="row">TrackCue Delta</th><td>The main panel. Suggested place: top centre.</td></tr>
+              <tr><th scope="row">TrackCue Delta: Brake cue</th><td>Optional. Just below the main panel, so both are in the same glance.</td></tr>
+              <tr><th scope="row">TrackCue Delta: Sectors</th><td>Optional. At one side, as it only shows when you stop.</td></tr>
+              <tr><th scope="row">TrackCue Notes</th><td>Beside the main panel, or right above the road.</td></tr>
+            </tbody>
+          </table>
+          <p>Each app also has a <strong>Settings</strong> window, listed with the settings of other apps. Drag a window by the title bar that appears when the mouse is over it.</p>
+          <p>An empty window is not always a problem. The braking cue needs a reference lap, the sector table waits until you stop, and notes only appear near a corner.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wide">
+        <h2>If an app does not appear</h2>
+        <div class="text">
+          <ul>
+            <li>Check the Custom Shaders Patch version, and that the patch is active.</li>
+            <li>Check the folder: <code>manifest.ini</code> must be directly inside <code>apps/lua/TrackCueDelta</code>.</li>
+            <li>Restart the game after installing.</li>
+            <li>If the panel says <strong>NO TRACK LINE</strong>, the app works but that layout has no AI line, so it cannot place you on the lap.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wide">
+        <h2>Update</h2>
+        <div class="text">
+          <p>Install the new version over the old one, in either of the two ways above. Your laps are in Documents, not in the app folder, so they stay.</p>
+          <p>The apps do not look for updates by themselves, because they never go online.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="uninstall">
+      <div class="wide">
+        <h2>Uninstall</h2>
+        <div class="text">
+          <p>Close the game and delete the folders <code>TrackCueDelta</code> and <code>TrackCueNotes</code> from <code>assettocorsa/apps/lua</code>.</p>
+          <p>Your laps stay in <code>Documents/Assetto Corsa/TrackCueDelta</code>. Delete that folder too if you do not want them.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wide">
+      <ul>
+        <li><a href="https://github.com/magara08/trackcue-assetto-corsa/releases/latest">Download</a></li>
+        <li><a href="https://github.com/magara08/trackcue-assetto-corsa">Source code</a></li>
+        <li><a href="https://github.com/magara08/trackcue-assetto-corsa/issues">Report a problem</a></li>
+        <li><a href="https://github.com/magara08/trackcue-assetto-corsa/blob/main/LICENSE">MIT licence</a></li>
+      </ul>
+      <p>TrackCue works with the original Assetto Corsa on PC, with Content Manager and Custom Shaders Patch 0.2.11 (build 3465) or newer.</p>
+      <p>Unofficial community project. Not affiliated with or endorsed by Kunos Simulazioni, 505 Games or the Custom Shaders Patch team. All trademarks belong to their owners. No game assets included.</p>
+      <p>This site sets no cookies and loads nothing from other sites.</p>
+    </div>
+  </footer>
+</body>
+</html>

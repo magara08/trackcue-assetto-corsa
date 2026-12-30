@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TrackCue Delta: time attack app with live delta for Assetto Corsa</title>
+  <meta name="description" content="A time attack app for Assetto Corsa: live delta to your best lap, predicted time, ideal lap and sectors. Works on layouts with separate start and finish.">
+  <link rel="canonical" href="https://magara08.github.io/trackcue-assetto-corsa/trackcue-delta/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TrackCue">
+  <meta property="og:title" content="TrackCue Delta: time attack app with live delta for Assetto Corsa">
+  <meta property="og:description" content="A time attack app for Assetto Corsa: live delta to your best lap, predicted time, ideal lap and sectors. Works on layouts with separate start and finish.">
+  <meta property="og:url" content="https://magara08.github.io/trackcue-assetto-corsa/trackcue-delta/">
+  <meta property="og:image" content="https://magara08.github.io/trackcue-assetto-corsa/images/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="The TrackCue delta and pace note panels over a drawn grey road">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../images/icon-180.png">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TrackCue Delta",
+  "description": "A time attack app for Assetto Corsa: live delta to your best lap, predicted time, ideal lap and sectors. Works on layouts with separate start and finish.",
+  "url": "https://magara08.github.io/trackcue-assetto-corsa/trackcue-delta/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Windows",
+  "softwareRequirements": "Assetto Corsa (PC), Custom Shaders Patch 0.2.11 or newer",
+  "downloadUrl": "https://github.com/magara08/trackcue-assetto-corsa/releases/latest",
+  "license": "https://github.com/magara08/trackcue-assetto-corsa/blob/main/LICENSE",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "magara08"
+  }
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wide">
+      <a class="brand" href="../"><img src="../images/favicon.svg" width="28" height="28" alt="">TrackCue</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../trackcue-delta/" aria-current="page">Delta</a></li>
+          <li><a href="../trackcue-notes/">Notes</a></li>
+          <li><a href="../install/">Install</a></li>
+          <li><a href="../faq/">FAQ</a></li>
+          <li><a href="https://github.com/magara08/trackcue-assetto-corsa">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="intro wide two">
+      <div>
+        <h1>TrackCue Delta, a time attack app for Assetto Corsa</h1>
+        <p class="lead">The difference to your best lap, live, in one panel you can read in a glance. It works on ordinary circuits and on layouts that start and finish in different places.</p>
+      </div>
+      <div>
+        <p class="for">For the original Assetto Corsa on PC, with Content Manager and Custom Shaders Patch 0.2.11 (build 3465) or newer. Not for Competizione, EVO or Rally.</p>
+        <p class="act"><a class="button" href="https://github.com/magara08/trackcue-assetto-corsa/releases/latest">Download</a> <a href="../install/">How to install</a></p>
+      </div>
+    </div>
+
+    <section class="road flip bleed">
+      <div class="wide">
+        <div class="words">
+          <h2>What you see while driving</h2>
+          <p>The big number is your delta: green when you are ahead, red when you are behind. The bar shows the same thing and is full at two seconds.</p>
+          <p>On the left is the lap in progress. On the right is the time you will get if you match your best lap from here on.</p>
+          <p>At the end of each sector its result replaces the bottom line for three seconds. Violet means a new best, for a sector or for the whole lap.</p>
+        </div>
+        <img src="../images/delta-states.png" width="952" height="1352" alt="The delta window in four moments. Ahead: minus 0.31 in green. End of a sector: Quarry, minus 0.24 in violet. Behind: plus 0.41 in red. New best lap: 2:30.178, minus 0.98 in violet.">
+      </div>
+    </section>
+
+    <section class="part" id="open-layouts">
+      <div class="wide">
+        <h2>Nordschleife Tourist and other open layouts</h2>
+        <div class="text">
+          <p>On a circuit, one lap ends where the next one begins. On a Tourist run of the Nordschleife the clock starts at one point of the road, stops at another, and the stretch in between does not count. An app that expects a single start and finish line has no good reference there.</p>
+          <p>TrackCue Delta watches the game’s own lap clock. It notes where the clock starts and where it stops, remembers both for that layout, and only compares the timed stretch. On that first drive it says <strong>OUT LAP</strong> until you reach the start.</p>
+          <p>You do not set anything up. Drive one full lap: that lap becomes your first reference, and the next one has a live delta and a predicted time.</p>
+          <p>If the timed stretch ever changes, for example after a track update, your old laps are set aside in the same folder, not deleted, and you start with a clean reference.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wide">
+        <h2>Your first lap</h2>
+        <div class="text">
+          <p>A delta needs something to compare with. The first time you take a car to a track, the panel shows your lap time and two dashes instead of a delta. After one complete lap you have a reference.</p>
+          <p>The reference is your best valid lap with that car on that layout. If you have no valid lap yet, it is your last complete one. It is saved, so tomorrow’s session starts with a delta.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="road bleed">
+      <div class="wide">
+        <div class="words">
+          <h2>Braking cue</h2>
+          <p>This separate window starts to fill about three seconds before the place where you braked on your best lap. It turns amber as you get close, and red when it is time to brake and you are still too fast. If you arrive faster than on that lap, all of this happens earlier. It goes away as soon as you brake.</p>
+          <p>If you arrive faster than on that lap, the cue comes earlier. It repeats what you did, not what a faster driver would do. Leave the window closed if you do not want it.</p>
+        </div>
+        <img src="../images/brake-cue.png" width="896" height="252" alt="The braking bar in three stages: about a third full in grey, two thirds full in amber, full in red." loading="lazy">
+      </div>
+    </section>
+
+    <section class="road flip tall">
+      <div class="wide">
+        <div class="words">
+          <h2>Sector table</h2>
+          <p>Stop the car or drive into the pits and you get your last and best time for every sector, with the ideal lap below: the sum of your best sectors.</p>
+          <p>Violet is a sector as fast as your best. Red is one where you lost time. Sectors with four wheels off the track do not count as best.</p>
+          <p>Layouts are split into sectors of about 500 metres, with at least 3 and at most 14, so on long tracks they are longer. They take the names of the track’s own sections when it has them. A setting keeps the table on screen while you drive.</p>
+        </div>
+        <img src="../images/sectors.png" width="656" height="804" alt="Sector table with 14 invented sectors, from Old Bridge to Last Climb, each with its last and best time, and an ideal lap of 2:29.925." loading="lazy">
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wide">
+        <h2>Practise one corner</h2>
+        <div class="text">
+          <p>Press <kbd>Insert</kbd> to store the car as it is, with its position and speed. Press <kbd>Home</kbd> to go back to that moment, as often as you like. The delta then starts from zero at that point, so you can see whether this attempt was better.</p>
+          <p>The game only allows this in practice without opponents. In other sessions the panel says <strong>Practice only</strong>. A lap you jumped into is not saved as a lap time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wide">
+        <h2>Settings</h2>
+        <div class="text">
+          <table>
+            <thead><tr><th scope="col">Setting</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Live delta</th><td>On</td><td>When off, the number only changes at the end of each sector.</td></tr>
+              <tr><th scope="row">Best and ideal lap</th><td>On</td><td>When off, the panel loses its bottom line and gets shorter.</td></tr>
+              <tr><th scope="row">Show each sector result for 3 seconds</th><td>On</td><td>Uses the bottom line at the end of a sector.</td></tr>
+              <tr><th scope="row">Keep the sector table visible while driving</th><td>Off</td><td>When off, the table only appears when you stop or enter the pits.</td></tr>
+              <tr><th scope="row">Background</th><td>0.70</td><td>How dark the panels are, from 0 (nothing) to 1 (solid).</td></tr>
+              <tr><th scope="row">Save point</th><td>Insert</td><td>Key or button to store the car. You can choose another.</td></tr>
+              <tr><th scope="row">Return to point</th><td>Home</td><td>Key or button to go back. You can choose another.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="part" id="files">
+      <div class="wide">
+        <h2>Your lap files</h2>
+        <div class="text">
+          <p>Each combination of car, track and layout has its own folder in <code>Documents/Assetto Corsa/TrackCueDelta</code>:</p>
+          <table>
+            <tbody>
+              <tr><th scope="row"><code>best.csv</code></th><td>Your best valid lap, the reference for the delta.</td></tr>
+              <tr><th scope="row"><code>last.csv</code></th><td>Your last complete lap.</td></tr>
+              <tr><th scope="row"><code>sectors.csv</code></th><td>Best and last time of each sector.</td></tr>
+              <tr><th scope="row"><code>history.csv</code></th><td>One line per complete lap: date, time, whether it was valid, sector times and a few counts such as seconds without pedals, extra brake taps and times off the track. It is a text file with semicolons and decimal points. In Excel, import it with Data, From Text/CSV.</td></tr>
+              <tr><th scope="row"><code>layout.csv</code></th><td>Where the clock starts and stops on this layout.</td></tr>
+            </tbody>
+          </table>
+          <p>The driving counts are never shown on screen. To start again with a car on a track, close the game and delete that folder.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="part">
+      <div class="wide">
+        <h2>Road networks (experimental)</h2>
+        <div class="text">
+          <p>Maps such as Shutoko have many routes and no single lap. If you provide a route file, TrackCue Delta works out which route you are on and times it, and TrackCue Notes follows the same route. Both get an extra setting for it. No route files are included, and this part has had little testing.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wide">
+      <ul>
+        <li><a href="https://github.com/magara08/trackcue-assetto-corsa/releases/latest">Download</a></li>
+        <li><a href="https://github.com/magara08/trackcue-assetto-corsa">Source code</a></li>
+        <li><a href="https://github.com/magara08/trackcue-assetto-corsa/issues">Report a problem</a></li>
+        <li><a href="https://github.com/magara08/trackcue-assetto-corsa/blob/main/LICENSE">MIT licence</a></li>
+      </ul>
+      <p>TrackCue works with the original Assetto Corsa on PC, with Content Manager and Custom Shaders Patch 0.2.11 (build 3465) or newer.</p>
+      <p>Unofficial community project. Not affiliated with or endorsed by Kunos Simulazioni, 505 Games or the Custom Shaders Patch team. All trademarks belong to their owners. No game assets included.</p>
+      <p>This site sets no cookies and loads nothing from other sites.</p>
+    </div>
+  </footer>
+</body>
+</html>
