@@ -67,6 +67,25 @@ def test_same_sources_same_zips(repo):
     assert [p.read_bytes() for p in build.build(repo)] == first
 
 
+def dates(repo: Path) -> set:
+    return {e.date_time for p in build.build(repo) if p.suffix == ".zip" for e in zipfile.ZipFile(p).infolist()}
+
+
+def test_every_version_has_its_own_file_dates(repo):
+    """Custom Shaders Patch keeps running the old code of an app whose files keep their dates."""
+    first = dates(repo)
+    assert first == {(2026, 2, 1, 1, 2, 6)}
+    for app in build.APPS:
+        edit(repo / "apps" / "lua" / app / "manifest.ini", "1.2.3", "1.2.4")
+    edit(repo / "CHANGELOG.md", "## [1.2.3]", "## [1.2.4]")  # released on the same day
+    assert dates(repo).isdisjoint(first)
+
+
+def test_undated_entry_uses_the_time_of_the_build(repo):
+    edit(repo / "CHANGELOG.md", "2026-02-01", "Unreleased")
+    assert min(dates(repo))[0] >= 2026
+
+
 def test_notes_are_the_entry_of_this_version_only(repo):
     build.build(repo)
     notes = (repo / "dist" / "RELEASE_NOTES.md").read_text("utf-8")

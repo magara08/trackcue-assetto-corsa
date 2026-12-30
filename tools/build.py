@@ -3,7 +3,7 @@
     python tools/build.py                 check everything and build
     python tools/build.py --tag v1.0.0    the same, and insist that this is that release
 
-Needs nothing but Python. The same sources always give byte-identical zips.
+Needs nothing but Python. Once the changelog entry has its date, the same sources always give byte-identical zips.
 """
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import configparser
 import hashlib
 import re
 import sys
+import time
 import zipfile
 from pathlib import Path
 
@@ -19,7 +20,6 @@ ROOT = Path(__file__).resolve().parents[1]
 APPS = ("TrackCueDelta", "TrackCueNotes")
 BUNDLE = "TrackCue"
 APP_FILES = {".lua", ".ini", ".png"}  # anything else in an app folder is probably there by accident
-ZIP_TIME = (1980, 1, 1, 0, 0, 0)  # the earliest date a zip can hold
 
 
 class BuildError(Exception):
@@ -66,11 +66,20 @@ def app_files(root: Path, app: str) -> dict[str, bytes]:
     return files
 
 
-def write_zip(target: Path, files: dict[str, bytes]) -> None:
+def file_time(date: str, version: str) -> tuple[int, ...]:
+    """Date given to the files in the zips. It has to change with every version: Custom Shaders Patch
+    keeps the compiled code of an app and goes on using it while the dates of the files stay the same."""
+    if date == "Unreleased":
+        return time.localtime()[:6]
+    major, minor, patch = map(int, version.split("."))
+    return (*map(int, date.split("-")), major % 24, minor % 60, patch % 30 * 2)  # zips store even seconds only
+
+
+def write_zip(target: Path, files: dict[str, bytes], when: tuple[int, ...]) -> None:
     # Stored, not compressed: compressors differ between Python builds, and these files are tiny
     with zipfile.ZipFile(target, "w", zipfile.ZIP_STORED) as archive:
         for name in sorted(files):
-            entry = zipfile.ZipInfo(name, ZIP_TIME)
+            entry = zipfile.ZipInfo(name, when)
             entry.create_system = 3  # otherwise it records the system it was built on
             entry.external_attr = 0o100644 << 16
             archive.writestr(entry, files[name])
@@ -85,6 +94,7 @@ def build(root: Path = ROOT, tag: str | None = None) -> list[Path]:
     if tag is not None and date == "Unreleased":
         raise BuildError(f"give {version} a date in CHANGELOG.md before releasing it")
     apps = {app: app_files(root, app) for app in APPS}
+    when = file_time(date, version)
 
     dist = root / "dist"
     dist.mkdir(exist_ok=True)
@@ -92,9 +102,9 @@ def build(root: Path = ROOT, tag: str | None = None) -> list[Path]:
         old.unlink()
     zips = [dist / f"{app}-{version}.zip" for app in APPS]
     for target, files in zip(zips, apps.values()):
-        write_zip(target, files)
+        write_zip(target, files, when)
     zips.append(dist / f"{BUNDLE}-{version}.zip")
-    write_zip(zips[-1], {name: data for files in apps.values() for name, data in files.items()})
+    write_zip(zips[-1], {name: data for files in apps.values() for name, data in files.items()}, when)
 
     sums = dist / "SHA256SUMS.txt"
     sums.write_text("".join(f"{hashlib.sha256(z.read_bytes()).hexdigest()}  {z.name}\n" for z in zips), "utf-8", newline="\n")
